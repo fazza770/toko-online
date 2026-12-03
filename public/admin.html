@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Toko Online</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">toko<span>.</span>online</a>
+    <div class="navbar-kanan">
+      <span class="label-admin">Halaman Admin</span>
+      <a href="index.html" class="btn btn-gelap">← Ke Toko</a>
+    </div>
+  </header>
+
+  <main class="kontainer">
+
+    <!-- Form tambah / edit produk -->
+    <section class="kartu">
+      <h2 id="judul-form">Tambah Produk</h2>
+      <form id="form-produk" class="form form-dua-kolom">
+        <input  id="produk-id">
+
+        <div>
+          <label for="nama">Nama produk</label>
+          <input type="text" id="nama" required>
+        </div>
+        <div>
+          <label for="kategori">Kategori</label>
+          <input type="text" id="kategori" placeholder="Contoh: Pakaian" required>
+        </div>
+        <div>
+          <label for="harga">Harga (Rp)</label>
+          <input type="number" id="harga" min="0" step="1" required>
+        </div>
+        <div>
+          <label for="stok">Stok</label>
+          <input type="number" id="stok" min="0" step="1" required>
+        </div>
+        <div class="penuh">
+          <label for="gambar">URL gambar (boleh kosong)</label>
+          <input type="url" id="gambar" placeholder="https://...">
+        </div>
+        <div class="penuh">
+          <label for="deskripsi">Deskripsi</label>
+          <textarea id="deskripsi" rows="3"></textarea>
+        </div>
+
+        <div class="penuh aksi-form">
+          <button type="submit" class="btn btn-utama" id="btn-simpan">Simpan</button>
+          <button type="button" class="btn btn-garis" id="btn-batal" hidden>Batal edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Tabel produk -->
+    <section class="kartu">
+      <h2>Daftar Produk</h2>
+      <div class="tabel-bungkus">
+        <table class="tabel">
+          <thead>
+            <tr>
+              <th>ID</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="isi-tabel-produk"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tabel pesanan -->
+    <section class="kartu">
+      <h2>Pesanan Masuk</h2>
+      <div class="tabel-bungkus">
+        <table class="tabel">
+          <thead>
+            <tr>
+              <th>ID</th><th>Pembeli</th><th>Alamat</th><th>Jumlah barang</th><th>Total</th><th>Waktu</th>
+            </tr>
+          </thead>
+          <tbody id="isi-tabel-pesanan"></tbody>
+        </table>
+      </div>
+      <p id="info-pesanan-kosong" class="info" hidden>Belum ada pesanan.</p>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toko Online</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">toko<span>.</span>online</a>
+    <div class="navbar-kanan">
+      <a href="admin.html" class="link-admin">Admin</a>
+      <button id="btn-keranjang" class="btn btn-gelap">🛒 Keranjang (<span id="jumlah-keranjang">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="kontainer">
+    <section class="toolbar">
+      <input type="search" id="input-cari" placeholder="Cari produk...">
+      <select id="pilih-kategori">
+        <option value="">Semua kategori</option>
+      </select>
+    </section>
+
+    <p id="info-kosong" class="info" hidden>Produk tidak ditemukan.</p>
+    <section id="daftar-produk" class="grid-produk"></section> 
+  </main>
+
+  <!-- Keranjang & checkout -->
+  <dialog id="dialog-keranjang">
+    <div class="dialog-isi">
+      <div class="dialog-judul">
+        <h2>Keranjang Belanja</h2>
+        <button id="tutup-keranjang" class="btn-ikon" aria-label="Tutup">✕</button>
+      </div>
+
+      <p id="keranjang-kosong" class="info">Keranjang masih kosong.</p>
+      <ul id="daftar-keranjang" class="daftar-keranjang"></ul>
+
+      <div id="area-checkout" hidden>
+        <div class="baris-total">
+          <span>Total</span>
+          <strong id="total-harga">Rp 0</strong>
+        </div>
+
+        <form id="form-checkout" class="form">
+          <label for="nama-pembeli">Nama</label>
+          <input type="text" id="nama-pembeli" placeholder="Nama lengkap" required>
+
+          <label for="alamat-pembeli">Alamat</label>
+          <textarea id="alamat-pembeli" rows="3" placeholder="Alamat pengiriman" required></textarea>
+
+          <button type="submit" class="btn btn-utama">Pesan Sekarang</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="js/toko.js"></script>
+</body>
+</html>

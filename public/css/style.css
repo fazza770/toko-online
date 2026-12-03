@@ -1,0 +1,205 @@
+/* =========================================================
+   STYLE TOKO ONLINE
+   Dipakai oleh index.html (toko) dan admin.html
+   ========================================================= */
+
+:root {
+  --bg: #f6f5f3;
+  --kartu: #ffffff;
+  --teks: #1f2933;
+  --teks-pudar: #667085;
+  --garis: #e4e1db;
+  --utama: #e8552e;
+  --utama-gelap: #c8431f;
+  --gelap: #1f2933;
+  --bahaya: #d92d20;
+  --sukses: #12805c;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--teks);
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  background: var(--kartu);
+  border-bottom: 1px solid var(--garis);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo { font-weight: 800; font-size: 20px; }
+.logo span { color: var(--utama); }
+.navbar-kanan { display: flex; align-items: center; gap: 14px; }
+.link-admin, .label-admin { font-size: 14px; color: var(--teks-pudar); }
+.link-admin:hover { color: var(--utama); }
+
+/* ---------- Layout ---------- */
+.kontainer { max-width: 1000px; margin: 0 auto; padding: 24px 16px 60px; }
+
+.toolbar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.toolbar input { flex: 1; min-width: 180px; }
+
+.info { color: var(--teks-pudar); text-align: center; padding: 24px 0; }
+
+/* ---------- Tombol ---------- */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  display: inline-block;
+  text-align: center;
+}
+.btn-utama { background: var(--utama); color: #fff; }
+.btn-utama:hover { background: var(--utama-gelap); }
+.btn-gelap { background: var(--gelap); color: #fff; }
+.btn-garis { background: transparent; border: 1px solid var(--garis); color: var(--teks); }
+.btn-bahaya { background: var(--bahaya); color: #fff; }
+.btn-kecil { padding: 5px 10px; font-size: 13px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-ikon { background: none; border: none; font-size: 18px; cursor: pointer; color: var(--teks-pudar); }
+
+/* ---------- Input ---------- */
+input, select, textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+  color: var(--teks);
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid rgba(232, 85, 46, 0.35);
+  border-color: var(--utama);
+}
+.toolbar select { width: auto; min-width: 180px; }
+label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
+
+/* ---------- Grid produk ---------- */
+.grid-produk {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 560px) { .grid-produk { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 820px) { .grid-produk { grid-template-columns: repeat(4, 1fr); } }
+
+.kartu-produk {
+  background: var(--kartu);
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.gambar-produk {
+  height: 140px;
+  background: #efece6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+}
+.gambar-produk img { width: 50%; height: 100%; object-fit: cover; }
+.isi-produk { padding: 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.kategori-produk { font-size: 12px; color: var(--utama); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.nama-produk { font-size: 15px; font-weight: 700; }
+.deskripsi-produk { font-size: 13px; color: var(--teks-pudar); flex: 1; }
+.harga-produk { font-weight: 800; font-size: 16px; margin-top: 6px; }
+.stok-produk { font-size: 12px; color: var(--teks-pudar); }
+.kartu-produk .btn { margin-top: 8px; }
+
+/* ---------- Dialog keranjang ---------- */
+dialog {
+  border: none;
+  border-radius: 14px;
+  width: min(480px, 92vw);
+  padding: 0;
+  margin: auto;
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+.dialog-isi { padding: 20px; max-height: 85vh; overflow-y: auto; }
+.dialog-judul { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+
+.daftar-keranjang { list-style: none; }
+.item-keranjang {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--garis);
+}
+.item-info { flex: 1; }
+.item-nama { font-weight: 600; font-size: 14px; }
+.item-harga { font-size: 13px; color: var(--teks-pudar); }
+.item-jumlah { display: flex; align-items: center; gap: 6px; }
+.item-jumlah button {
+  width: 26px; height: 26px;
+  border: 1px solid var(--garis);
+  background: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.baris-total { display: flex; justify-content: space-between; font-size: 16px; padding: 14px 0 4px; }
+.form .btn { width: 100%; margin-top: 14px; padding: 11px; }
+
+/* ---------- Admin ---------- */
+.kartu {
+  background: var(--kartu);
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+.kartu h2 { font-size: 18px; margin-bottom: 8px; }
+
+.form-dua-kolom { display: grid; grid-template-columns: 1fr; gap: 0 14px; }
+@media (min-width: 640px) {
+  .form-dua-kolom { grid-template-columns: 1fr 1fr; }
+  .form-dua-kolom .penuh { grid-column: 1 / -1; }
+}
+.aksi-form { display: flex; gap: 10px; margin-top: 14px; }
+.aksi-form .btn { width: auto; margin: 0; }
+
+.tabel-bungkus { overflow-x: auto; }
+.tabel { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabel th { text-align: left; background: #f1efea; padding: 9px 10px; white-space: nowrap; }
+.tabel td { padding: 9px 10px; border-bottom: 1px solid var(--garis); vertical-align: top; }
+.aksi-baris { display: flex; gap: 6px; white-space: nowrap; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gelap);
+  color: #fff;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  z-index: 50;
+  max-width: 90vw;
+}
+.toast.error { background: var(--bahaya); }
+.toast.sukses { background: var(--sukses); }
